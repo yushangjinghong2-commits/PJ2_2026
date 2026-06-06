@@ -1,0 +1,18 @@
+{
+  "experiment": "small",
+  "description": "fewer filters: 32/64/128",
+  "model": "small",
+  "optimizer": "sgd",
+  "lr": 0.1,
+  "weight_decay": 0.0005,
+  "label_smoothing": 0.0,
+  "activation": "relu",
+  "channels": "32/64/128",
+  "batch_norm": true,
+  "dropout": 0.3,
+  "parameters": 1341674,
+  "best_epoch": 82,
+  "best_test_acc": 0.8486,
+  "best_test_error": 0.15139999999999998,
+  "total_seconds": 1205.2335834503174
+}

@@ -1,0 +1,18 @@
+{
+  "experiment": "baseline",
+  "description": "default filters: 64/128/256, ReLU, BatchNorm, Dropout",
+  "model": "baseline",
+  "optimizer": "sgd",
+  "lr": 0.1,
+  "weight_decay": 0.0005,
+  "label_smoothing": 0.0,
+  "activation": "relu",
+  "channels": "64/128/256",
+  "batch_norm": true,
+  "dropout": 0.3,
+  "parameters": 3249098,
+  "best_epoch": 39,
+  "best_test_acc": 0.8563,
+  "best_test_error": 0.14370000000000005,
+  "total_seconds": 1129.9933426380157
+}

@@ -1,0 +1,11 @@
+{
+  "run_name": "compare_vgg_a_bn",
+  "model_name": "vgg_a_bn",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "parameters": 9753674,
+  "best_epoch": 33,
+  "best_test_acc": 0.841,
+  "best_test_error": 0.15900000000000003,
+  "total_seconds": 613.7126541137695
+}

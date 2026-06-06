@@ -1,0 +1,40 @@
+# Python cache and local environment files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# CIFAR-10 dataset and archives
+data/
+codes/**/data/
+*.tar
+*.tar.gz
+*.zip
+
+# Model weights and Hugging Face staging folder
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+hf_model_weights/
+
+# Large/generated training outputs that are not source code
+task1_outputs/**/best_model.pt
+task2_outputs/**/best_model.pt
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

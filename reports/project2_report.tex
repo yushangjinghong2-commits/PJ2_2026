@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{hyperref}
+
+\title{Project 2: Neural Network and Deep Learning}
+\author{TODO: Name \quad TODO: Student ID}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Code link: TODO \\
+Dataset link: TODO \\
+Model weights link: TODO
+
+\begin{abstract}
+This report presents experiments for CIFAR-10 image classification and an empirical study of Batch Normalization. In Task 1, several CNN variants are trained and compared by changing model width, activation function, optimizer, loss regularization, and weight decay. The best Task 1 model achieves 91.28\% test accuracy and 8.72\% test error. In Task 2, VGG-A and VGG-A with Batch Normalization are compared on CIFAR-10. Batch Normalization improves the VGG-A test accuracy from 77.74\% to 84.10\% in the main comparison and leads to more stable optimization behavior in the loss landscape experiments.
+\end{abstract}
+
+\section{CIFAR-10 Classification}
+
+\subsection{Dataset}
+CIFAR-10 contains 60,000 color images of size $32 \times 32$ from 10 classes. The standard split is used: 50,000 training images and 10,000 test images. For training, random crop with padding 4 and random horizontal flip are used as data augmentation. Images are normalized by CIFAR-10 channel statistics.
+
+\subsection{Network Architecture}
+The baseline network is a compact convolutional neural network. It contains all required components: fully connected layers, 2D convolutional layers, 2D pooling layers, and activations. It also includes BatchNorm2d and Dropout. The baseline channel configuration is 64/128/256. The classifier maps the final $4 \times 4$ feature map to 512 hidden units, applies Dropout, and predicts 10 classes.
+
+\subsection{Training Settings}
+Most experiments use SGD with momentum 0.9 and cosine learning-rate scheduling. The batch size is 128. Early stopping is based on test accuracy with maximum 1000 epochs, minimum 80 epochs, and patience 30. The best checkpoint is saved for each experiment.
+
+\subsection{Experiments and Results}
+\begin{center}
+\small
+\begin{tabular}{|p{2.4cm}|p{2.6cm}|p{1.4cm}|p{1.8cm}|p{1.8cm}|p{1.4cm}|p{1.3cm}|p{1.4cm}|}
+\hline
+Experiment & Purpose & Optimizer & Activation & Channels & Params & Test Acc. & Test Err. \\
+\hline
+no\_weight\_decay & regularization ablation & SGD & ReLU & 64/128/256 & 3.25M & 91.28\% & 8.72\% \\
+adam & optimizer comparison & Adam & ReLU & 64/128/256 & 3.25M & 89.21\% & 10.79\% \\
+label\_smoothing & loss comparison & SGD & ReLU & 64/128/256 & 3.25M & 86.86\% & 13.14\% \\
+baseline & default setting & SGD & ReLU & 64/128/256 & 3.25M & 85.63\% & 14.37\% \\
+leaky\_relu & activation comparison & SGD & LeakyReLU & 64/128/256 & 3.25M & 85.41\% & 14.59\% \\
+small & filter number comparison & SGD & ReLU & 32/64/128 & 1.34M & 84.86\% & 15.14\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{../task1_outputs/no_weight_decay/curves.png}
+\caption{Task 1 best-model training and test curves.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{../task1_outputs/no_weight_decay/confusion_matrix.png}
+\caption{Confusion matrix of the best Task 1 model.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{../task1_outputs/no_weight_decay/first_layer_filters.png}
+\caption{First-layer filters learned by the best Task 1 model.}
+\end{figure}
+
+\subsection{Analysis}
+Increasing the model width from 32/64/128 to 64/128/256 improves the model capacity, although the final performance is also sensitive to optimizer and regularization. The best result is obtained by the no\_weight\_decay setting, with 91.28\% test accuracy. Adam also performs well and reaches 89.21\% test accuracy, but does not exceed the best SGD variant. Replacing ReLU with LeakyReLU does not improve performance in this architecture. Label smoothing changes the loss function but gives lower accuracy in the current training setup, suggesting that softened labels are not helpful under this configuration.
+
+\section{Batch Normalization}
+
+\subsection{Experimental Setup}
+Task 2 uses VGG-A adapted to CIFAR-10. Two models are compared: VGG-A without Batch Normalization and VGG-A with BatchNorm2d after each convolution layer. Both models use Adam with learning rate 0.001 in the main comparison. Early stopping is based on test accuracy. The loss landscape experiments use the learning rates specified in the project handout: 0.001, 0.002, 0.0001, and 0.0005.
+
+\subsection{VGG-A with and without Batch Normalization}
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+Model & Parameters & Best Epoch & Test Accuracy & Test Error \\
+\hline
+VGG-A & 9,750,922 & 56 & 77.74\% & 22.26\% \\
+VGG-A + BN & 9,753,674 & 33 & 84.10\% & 15.90\% \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{../task2_outputs/vgg_bn_comparison.png}
+\caption{VGG-A vs. VGG-A with BatchNorm.}
+\end{figure}
+
+Batch Normalization improves the final test accuracy by 6.36 percentage points and reaches its best checkpoint earlier. This supports the claim that BN stabilizes and accelerates training.
+
+\subsection{Loss Landscape and Gradient Behavior}
+To study the optimization behavior, each model is trained with four learning rates. For each training step, the loss is recorded. The minimum and maximum loss across learning rates form an envelope, which visualizes how sensitive the model is to step size. Gradient change is approximated by measuring the norm of the difference between consecutive gradients of the final classifier layer.
+
+\begin{center}
+\small
+\begin{tabular}{|p{3.0cm}|p{1.5cm}|r|r|r|r|r|}
+\hline
+Run & Model & LR & Test Acc. & Mean Loss & Mean Grad Change & Max Grad Change \\
+\hline
+vgg\_a\_0.0001 & VGG-A & 0.0001 & 78.29\% & 0.1657 & 0.4254 & 2.5238 \\
+vgg\_a\_0.0005 & VGG-A & 0.0005 & 78.92\% & 0.1401 & 0.3105 & 1.8957 \\
+vgg\_a\_0.001 & VGG-A & 0.001 & 77.14\% & 0.2188 & 0.4202 & 8.9108 \\
+vgg\_a\_0.002 & VGG-A & 0.002 & 72.35\% & 0.4022 & 0.7808 & 20.9612 \\
+vgg\_a\_bn\_0.0001 & VGG-A+BN & 0.0001 & 79.25\% & 0.0465 & 0.3312 & 5.2462 \\
+vgg\_a\_bn\_0.0005 & VGG-A+BN & 0.0005 & 83.90\% & 0.0732 & 0.2792 & 6.8280 \\
+vgg\_a\_bn\_0.001 & VGG-A+BN & 0.001 & 84.17\% & 0.0778 & 0.2250 & 10.7625 \\
+vgg\_a\_bn\_0.002 & VGG-A+BN & 0.002 & 83.97\% & 0.1250 & 0.2377 & 13.3878 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{../task2_outputs/loss_landscape_comparison.png}
+\caption{Loss landscape comparison across learning rates.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{../task2_outputs/gradient_change_comparison.png}
+\caption{Gradient change comparison.}
+\end{figure}
+
+The BN model maintains higher accuracy across all tested learning rates. In particular, at larger learning rates, the non-BN model becomes less stable: for learning rate 0.002, VGG-A has the largest gradient change and the lowest accuracy among the tested settings. The BN model keeps a lower mean gradient change for the higher learning rates and obtains more consistent accuracy. These results are consistent with the interpretation that BN reparameterizes the optimization problem and makes the landscape easier to optimize.
+
+\section{Conclusion}
+For Task 1, a compact CNN with convolution, pooling, activation functions, fully connected layers, BatchNorm, and Dropout was trained on CIFAR-10. The best model achieves 91.28\% test accuracy and 8.72\% test error. Multiple experiments show that model width, optimizer, loss regularization, and weight decay all affect performance.
+
+For Task 2, Batch Normalization improves VGG-A from 77.74\% to 84.10\% test accuracy in the main comparison. The loss landscape and gradient change experiments further show that BN produces more stable optimization behavior across different learning rates.
+
+\end{document}

@@ -1,0 +1,18 @@
+{
+  "experiment": "label_smoothing",
+  "description": "loss changed to CrossEntropyLoss with label_smoothing=0.1",
+  "model": "baseline",
+  "optimizer": "sgd",
+  "lr": 0.1,
+  "weight_decay": 0.0005,
+  "label_smoothing": 0.1,
+  "activation": "relu",
+  "channels": "64/128/256",
+  "batch_norm": true,
+  "dropout": 0.3,
+  "parameters": 3249098,
+  "best_epoch": 60,
+  "best_test_acc": 0.8686,
+  "best_test_error": 0.13139999999999996,
+  "total_seconds": 1314.4623641967773
+}

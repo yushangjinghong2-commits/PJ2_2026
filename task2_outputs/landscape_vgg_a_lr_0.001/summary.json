@@ -1,0 +1,11 @@
+{
+  "run_name": "landscape_vgg_a_lr_0.001",
+  "model_name": "vgg_a",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "parameters": 9750922,
+  "best_epoch": 30,
+  "best_test_acc": 0.7714,
+  "best_test_error": 0.22860000000000003,
+  "total_seconds": 565.7046754360199
+}

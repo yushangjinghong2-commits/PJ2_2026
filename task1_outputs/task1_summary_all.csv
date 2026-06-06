@@ -1,0 +1,7 @@
+﻿"experiment","description","optimizer","lr","weight_decay","label_smoothing","activation","channels","batch_norm","dropout","parameters","best_epoch","best_test_acc","best_test_error","total_seconds"
+"no_weight_decay","regularization ablation: weight_decay=0","sgd","0.1","0.0","0.0","relu","64/128/256","True","0.3","3249098","80","0.9128","0.08720000000000006","1592.9810831546783"
+"adam","optimizer changed from SGD to Adam","adam","0.001","0.0005","0.0","relu","64/128/256","True","0.3","3249098","52","0.8921","0.1079","1150.1097569465637"
+"label_smoothing","loss changed to CrossEntropyLoss with label_smoothing=0.1","sgd","0.1","0.0005","0.1","relu","64/128/256","True","0.3","3249098","60","0.8686","0.13139999999999996","1314.4623641967773"
+"baseline","default filters: 64/128/256, ReLU, BatchNorm, Dropout","sgd","0.1","0.0005","0.0","relu","64/128/256","True","0.3","3249098","39","0.8563","0.14370000000000005","1129.9933426380157"
+"leaky_relu","activation changed from ReLU to LeakyReLU","sgd","0.1","0.0005","0.0","leaky_relu","64/128/256","True","0.3","3249098","39","0.8541","0.14590000000000003","1132.3158049583435"
+"small","fewer filters: 32/64/128","sgd","0.1","0.0005","0.0","relu","32/64/128","True","0.3","1341674","82","0.8486","0.15139999999999998","1205.2335834503174"

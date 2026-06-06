@@ -1,0 +1,18 @@
+{
+  "experiment": "adam",
+  "description": "optimizer changed from SGD to Adam",
+  "model": "baseline",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "weight_decay": 0.0005,
+  "label_smoothing": 0.0,
+  "activation": "relu",
+  "channels": "64/128/256",
+  "batch_norm": true,
+  "dropout": 0.3,
+  "parameters": 3249098,
+  "best_epoch": 52,
+  "best_test_acc": 0.8921,
+  "best_test_error": 0.1079,
+  "total_seconds": 1150.1097569465637
+}

@@ -1,0 +1,2 @@
+experiment,description,model,optimizer,lr,weight_decay,label_smoothing,activation,channels,batch_norm,dropout,parameters,best_epoch,best_test_acc,best_test_error,total_seconds
+label_smoothing,loss changed to CrossEntropyLoss with label_smoothing=0.1,baseline,sgd,0.1,0.0005,0.1,relu,64/128/256,True,0.3,3249098,60,0.8686,0.13139999999999996,1314.4623641967773

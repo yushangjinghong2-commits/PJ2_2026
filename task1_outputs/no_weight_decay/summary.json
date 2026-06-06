@@ -1,0 +1,18 @@
+{
+  "experiment": "no_weight_decay",
+  "description": "regularization ablation: weight_decay=0",
+  "model": "baseline",
+  "optimizer": "sgd",
+  "lr": 0.1,
+  "weight_decay": 0.0,
+  "label_smoothing": 0.0,
+  "activation": "relu",
+  "channels": "64/128/256",
+  "batch_norm": true,
+  "dropout": 0.3,
+  "parameters": 3249098,
+  "best_epoch": 80,
+  "best_test_acc": 0.9128,
+  "best_test_error": 0.08720000000000006,
+  "total_seconds": 1592.9810831546783
+}

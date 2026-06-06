@@ -1,0 +1,18 @@
+{
+  "experiment": "leaky_relu",
+  "description": "activation changed from ReLU to LeakyReLU",
+  "model": "leaky_relu",
+  "optimizer": "sgd",
+  "lr": 0.1,
+  "weight_decay": 0.0005,
+  "label_smoothing": 0.0,
+  "activation": "leaky_relu",
+  "channels": "64/128/256",
+  "batch_norm": true,
+  "dropout": 0.3,
+  "parameters": 3249098,
+  "best_epoch": 39,
+  "best_test_acc": 0.8541,
+  "best_test_error": 0.14590000000000003,
+  "total_seconds": 1132.3158049583435
+}
